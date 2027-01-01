@@ -24,9 +24,10 @@ CREATE TABLE users (
   status text NOT NULL DEFAULT 'active' CHECK (status IN ('active','suspended','deactivated')),
   created_at timestamptz NOT NULL DEFAULT now(),
   updated_at timestamptz NOT NULL DEFAULT now(),
-  UNIQUE (identity_provider, identity_subject),
-  UNIQUE (lower(email))
+  UNIQUE (identity_provider, identity_subject)
 );
+
+CREATE UNIQUE INDEX users_email_lower_unique ON users (lower(email));
 
 CREATE TABLE divisions (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
