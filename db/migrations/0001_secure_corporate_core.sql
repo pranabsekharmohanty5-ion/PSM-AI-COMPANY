@@ -29,7 +29,6 @@ CREATE TABLE users (
 
 CREATE UNIQUE INDEX users_email_lower_unique ON users (lower(email));
 
-CREATE UNIQUE INDEX users_email_lower_unique ON users (lower(email));
 
 CREATE TABLE divisions (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
